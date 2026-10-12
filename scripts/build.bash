@@ -73,4 +73,5 @@ if [[ ! -f $profile_path ]]; then
 fi
 
 # Build
-cd $ROOT && conan build -pr:a $profile_path $@ . || echo "Conan build failed"
+set -x
+conan build -pr:a $profile_path $@ $ROOT || echo "Conan build failed"
