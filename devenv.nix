@@ -1,8 +1,8 @@
 { pkgs, lib, config, inputs, ... }:
 {
-  # env = {
-  #   CONAN_HOME = "${config.devenv.root}/.conan";
-  # };
+  env = {
+    CONAN_HOME = "${config.devenv.root}/.conan";
+  };
 
   packages = with pkgs; [
     git
@@ -16,6 +16,8 @@
     cloc
     doxygen
     # mkdocs
+
+    claude-code
   ];
 
   languages = {
@@ -33,26 +35,26 @@
   };
 
   scripts = {
-    build.exec = builtins.readFile ./scripts/build.bash;
+    # build.exec = builtins.readFile ./scripts/build.bash;
 
-    clean.exec = ''
-      rm -rf build $@
-    '';
+    # clean.exec = ''
+    #   rm -rf build $@
+    # '';
 
-    line-report.exec = ''
-      ${pkgs.cloc}/bin/cloc --vcs=git
-    '';
+    # line-report.exec = ''
+    #   ${pkgs.cloc}/bin/cloc --vcs=git
+    # '';
 
-    ci.exec = ''
-      ${pkgs.gitlab-ci-local}/bin/gitlab-ci-local --volume personal_conan_cache:/root/.conan2 $@
-    '';
+    # ci.exec = ''
+    #   ${pkgs.gitlab-ci-local}/bin/gitlab-ci-local --volume personal_conan_cache:/root/.conan2 $@
+    # '';
 
-    purge.exec = ''
-      clean cmake-* .gitlab-ci-local site CMakeUserPresets.json conan_provider.cmake output_final $@
-    '';
+    # purge.exec = ''
+    #   clean cmake-* .gitlab-ci-local site CMakeUserPresets.json conan_provider.cmake output_final $@
+    # '';
 
-    reset.exec = ''
-      purge .venv .devbox
-    '';
+    # reset.exec = ''
+    #   purge .venv .devbox
+    # '';
   };
 }
