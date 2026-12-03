@@ -7,6 +7,8 @@
   packages = with pkgs; [
     git
 
+    glab
+
     cmake
     gcc
     gdb
