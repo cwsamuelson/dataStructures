@@ -11,7 +11,7 @@ template<typename Type>
 struct Queue {
   struct Node;
   struct Pointer {
-    Node* pointer = nullptr;
+    Node* pointer{nullptr};
     // This participates in the solution to the ABA problem
     size_t version{};
 
@@ -35,6 +35,7 @@ struct Queue {
 
   ~Queue() {
     clear();
+    delete head.load().pointer; // remove dummy
   }
 
   void push(const Type& value) {
