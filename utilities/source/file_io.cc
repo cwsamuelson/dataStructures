@@ -45,7 +45,7 @@ std::generator<std::string> read_lines(const std::filesystem::path& file_path) {
   // co_return total_lines_read;
 }
 
-std::generator<std::vector<std::byte>> read_chunks(const std::filesystem::path& file_path, const size_t chunk_size) {
+std::generator<std::vector<std::byte>> read_chunks(const std::filesystem::path file_path, const size_t chunk_size) {
   std::ifstream input(file_path);
   VERIFY(input, "Could not open file({})", file_path.string());
 
@@ -62,9 +62,9 @@ std::generator<std::vector<std::byte>> read_chunks(const std::filesystem::path& 
 // std::generator<std::string(size_t)> read_chunks(const std::filesystem::path& file_path) {
 //   std::ifstream input(file_path);
 //   VERIFY(input, "Could not open file({})", file_path.string());
-// 
+//
 //   size_t chunk_size = co_await co_yield "";
-// 
+//
 //   for (std::string chunk; input.read(chunk.data(), chunk_size);) {
 //     chunk_size = co_await co_yield chunk;
 //   }

@@ -42,7 +42,7 @@ TEST_CASE("`utilities`: static_loops") {
 // std::string read_text(const std::filesystem::path& file_path);
 // std::vector<std::byte> read_binary(const std::filesystem::path& file_path);
 // std::generator<std::string> read_lines(const std::filesystem::path& file_path);
-TEST_CASE("`utilities`: file reading") {
+TEST_CASE("`utilities`::file reading") {
   const auto file_name = "input_file.txt";
 
   SECTION("Throws with insufficient buffer") {
@@ -70,6 +70,7 @@ TEST_CASE("`utilities`: file reading") {
     const auto chunk_size = GENERATE(range(1, 38));
     auto chunk_gen = read_chunks(file_name, chunk_size);
     size_t disparity_counter{};
+
     for (const auto chunk : chunk_gen) {
       CHECK(chunk.size() <= chunk_size);
 

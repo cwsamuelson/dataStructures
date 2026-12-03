@@ -19,7 +19,7 @@ std::vector<std::byte> read_binary(const std::filesystem::path& file_path);
 // a 'line' is a textual idea
 std::generator<std::string> read_lines(const std::filesystem::path& file_path);
 // a 'chunk' is a binary idea, but could be either
-std::generator<std::vector<std::byte>> read_chunks(const std::filesystem::path& file_path, size_t chunk_size);
+std::generator<std::vector<std::byte>> read_chunks(std::filesystem::path file_path, size_t chunk_size);
 
 // `std::generator` can't take a template argument like `R(A, B, C)`, but the
 // idea exists in other async libraries such as asio.  The idea is that using
