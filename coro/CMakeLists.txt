@@ -1,4 +1,3 @@
-cmake_minimum_required(VERSION 4.0)
 project(mypkg LANGUAGES CXX)
 
 find_package(cmake_scripts REQUIRED)

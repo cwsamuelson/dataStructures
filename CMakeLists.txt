@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.21)
+cmake_minimum_required(VERSION 4.0)
 project(GalacticStructures LANGUAGES CXX)
 
 set(CONAN_CMAKE_SILENT_OUTPUT TRUE CACHE BOOL "")
@@ -23,6 +23,7 @@ add_subdirectory(configuration)
 add_subdirectory(context)
 # add_subdirectory(coordinates)
 add_subdirectory(core)
+add_subdirectory(coro)
 add_subdirectory(delegate)
 # add_subdirectory(ecs)
 add_subdirectory(equation)
@@ -124,6 +125,7 @@ target_link_libraries(${PROJECT_NAME}
   ${PROJECT_NAME}_context
   # ${PROJECT_NAME}_coordinates
   ${PROJECT_NAME}_core
+  ${PROJECT_NAME}_coro
   ${PROJECT_NAME}_delegate
   # ${PROJECT_NAME}_ecs
   ${PROJECT_NAME}_equation
