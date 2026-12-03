@@ -5,6 +5,9 @@
 #include <core/vector.hh>
 
 #include <memory>
+#include <string>
+#include <type_traits>
+#include <utility>
 
 using namespace flp;
 
@@ -46,6 +49,20 @@ struct RAIISignaler {
     *destructor = true;
   }
 };
+
+TEST_CASE("`Vector`::Basic properties") {
+  SECTION("Default Construction") {
+    const Vector<RAIISignaler> vector;
+
+    CHECK(vector.empty());
+    CHECK(vector.size() == 0);
+    CHECK(vector.capacity() == 0);
+    CHECK(vector.begin() == vector.end());
+    CHECK_THROWS(vector.front());
+    CHECK_THROWS(vector.back());
+    CHECK_THROWS(vector[0]);
+  }
+}
 
 TEST_CASE("`Vector`::Lifetime management") {
   SECTION("`push_back` calls copy constructor") {
@@ -340,5 +357,137 @@ TEST_CASE("`Vector`::Accessors") {
         RC_ASSERT(*vector.begin() == *initial_values.begin());
       });
     }
+  }
+}
+
+// Counts live instances, so leaks and double destruction show up as a wrong `live`.
+struct Tracked {
+  static inline int live = 0;
+  int value;
+
+  explicit Tracked(const int v) : value(v) { ++live; }
+  Tracked(const Tracked& other) : value(other.value) { ++live; }
+  Tracked(Tracked&& other) noexcept : value(other.value) { ++live; }
+  Tracked& operator=(const Tracked&) = default;
+  Tracked& operator=(Tracked&&) noexcept = default;
+  ~Tracked() { --live; }
+};
+
+static_assert(std::is_const_v<std::remove_reference_t<decltype(std::declval<const Vector<int>&>()[0])>>);
+static_assert(std::is_const_v<std::remove_reference_t<decltype(std::declval<const Vector<int>&>().front())>>);
+static_assert(std::is_const_v<std::remove_reference_t<decltype(std::declval<const Vector<int>&>().back())>>);
+
+TEST_CASE("`Vector`::Aliasing") {
+  const std::string long_a(64, 'a');   // longer than any small-string buffer
+  const std::string long_b(64, 'b');
+
+  SECTION("push_back of an existing element, forcing reallocation") {
+    Vector<std::string> vector;
+    vector.emplace_back(long_a);
+    while (vector.size() < vector.capacity()) {
+      vector.emplace_back(long_b);
+    }
+    REQUIRE(vector.size() == vector.capacity());   // next push must reallocate
+
+    vector.push_back(vector.front());
+
+    CHECK(vector.back() == long_a);
+    CHECK(vector.front() == long_a);
+  }
+
+  SECTION("emplace_back of an existing element, forcing reallocation") {
+    Vector<std::string> vector;
+    vector.emplace_back(long_a);
+    while (vector.size() < vector.capacity()) {
+      vector.emplace_back(long_b);
+    }
+    REQUIRE(vector.size() == vector.capacity());
+
+    vector.emplace_back(vector.back());
+
+    CHECK(vector.back() == long_b);
+  }
+
+  SECTION("self assignment") {
+    Vector<std::string> vector;
+    vector.emplace_back(long_a);
+    vector.emplace_back(long_b);
+
+    auto& alias = vector;   // avoids the compiler's self-assign warning
+    vector = alias;
+
+    REQUIRE(vector.size() == 2);
+    CHECK(vector[0] == long_a);
+    CHECK(vector[1] == long_b);
+  }
+}
+
+TEST_CASE("`Vector`::Move semantics") {
+  REQUIRE(Tracked::live == 0);
+
+  SECTION("move construction transfers contents and empties the source") {
+    {
+      Vector<Tracked> source;
+      for (int i {}; i < 5; ++i) { source.emplace_back(i); }
+      const auto capacity = source.capacity();
+
+      Vector<Tracked> target(std::move(source));
+
+      CHECK(target.size() == 5);
+      CHECK(target.capacity() == capacity);
+      CHECK(target[4].value == 4);
+      CHECK(source.empty());
+      CHECK(source.capacity() == 0);
+      CHECK(Tracked::live == 5);
+    }
+    CHECK(Tracked::live == 0);   // moved-from vector destroys safely too
+  }
+
+  SECTION("move assignment destroys the previous elements") {
+    Vector<Tracked> target;
+    for (int i {}; i < 3; ++i) { target.emplace_back(i); }
+
+    Vector<Tracked> source;
+    for (int i {}; i < 5; ++i) { source.emplace_back(100 + i); }
+
+    target = std::move(source);
+
+    CHECK(target.size() == 5);
+    CHECK(target.front().value == 100);
+    CHECK(source.empty());
+    CHECK(Tracked::live == 5);   // would be 8 if the old elements leaked
+  }
+
+  SECTION("move assignment transfers capacity") {
+    Vector<Tracked> source(50);
+    Vector<Tracked> target;
+
+    target = std::move(source);
+
+    CHECK(target.capacity() >= 50);
+    CHECK(source.capacity() == 0);
+  }
+
+  SECTION("self move assignment leaves the vector intact") {
+    Vector<Tracked> vector;
+    for (int i {}; i < 3; ++i) { vector.emplace_back(i); }
+
+    auto& alias = vector;
+    vector = std::move(alias);
+
+    REQUIRE(vector.size() == 3);
+    CHECK(vector[2].value == 2);
+    CHECK(Tracked::live == 3);
+  }
+
+  SECTION("a moved-from vector can be reused") {
+    Vector<Tracked> source;
+    source.emplace_back(1);
+    Vector<Tracked> target(std::move(source));
+
+    source.emplace_back(2);
+
+    CHECK(source.size() == 1);
+    CHECK(source.front().value == 2);
   }
 }
