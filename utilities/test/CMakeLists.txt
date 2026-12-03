@@ -9,6 +9,7 @@ find_package(rapidcheck REQUIRED)
 common_test(${PROJECT_NAME}
   base64.cc
   complex.cc
+  roman.cc
   tests.cc
 )
 

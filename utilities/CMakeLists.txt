@@ -10,11 +10,13 @@ set(HEADERS
   header/environment.hh
   header/file_io/file_handling.hh
   #header/memory.hh
+  header/roman.hh
   header/static_loops.hh
 )
 set(SOURCES
-  source/file_io.cc
   source/environment.cc
+  source/file_io.cc
+  source/roman.cc
 )
 
 common_library(${PROJECT_NAME}
