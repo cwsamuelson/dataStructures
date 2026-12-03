@@ -27,9 +27,9 @@ TEST_CASE("Color Theory: convert: SRGB <-> LinearRGB round trip") {
   const auto linear   = convert<LinearRGB<float>>(original);
   const auto roundtrip = convert<SRGB<float>>(linear);
 
-  CHECK_THAT(float(roundtrip.red()),   WithinRel(float(original.red()), .1));
-  CHECK_THAT(float(roundtrip.green()), WithinRel(float(original.green()), .1));
-  CHECK_THAT(float(roundtrip.blue()),  WithinRel(float(original.blue()), .1));
+  CHECK_THAT(float(roundtrip.red()),   WithinRel(float(original.red()), .1f));
+  CHECK_THAT(float(roundtrip.green()), WithinRel(float(original.green()), .1f));
+  CHECK_THAT(float(roundtrip.blue()),  WithinRel(float(original.blue()), .1f));
 }
 
 TEST_CASE("Color Theory: convert: LinearRGB <-> XYZ round trip") {
@@ -42,9 +42,9 @@ TEST_CASE("Color Theory: convert: LinearRGB <-> XYZ round trip") {
   const auto xyz       = convert<XYZ<float>>(original);
   const auto roundtrip = convert<LinearRGB<float>>(xyz);
 
-  CHECK_THAT(float(roundtrip.red()), WithinRel(float(original.red()), .1));
-  CHECK_THAT(float(roundtrip.green()), WithinRel(float(original.green()), .1));
-  CHECK_THAT(float(roundtrip.blue()), WithinRel(float(original.blue()), .1));
+  CHECK_THAT(float(roundtrip.red()), WithinRel(float(original.red()), .1f));
+  CHECK_THAT(float(roundtrip.green()), WithinRel(float(original.green()), .1f));
+  CHECK_THAT(float(roundtrip.blue()), WithinRel(float(original.blue()), .1f));
 }
 
 TEST_CASE("Color Theory: convert: XYZ <-> Lab round trip") {
@@ -57,9 +57,9 @@ TEST_CASE("Color Theory: convert: XYZ <-> Lab round trip") {
   const auto lab        = convert<LAB<float>>(original);
   const auto roundtrip  = convert<XYZ<float>>(lab);
 
-  CHECK_THAT(float(roundtrip.x()), WithinRel(float(original.x()), .1));
-  CHECK_THAT(float(roundtrip.y()), WithinRel(float(original.y()), .1));
-  CHECK_THAT(float(roundtrip.z()), WithinRel(float(original.z()), .1));
+  CHECK_THAT(float(roundtrip.x()), WithinRel(float(original.x()), .1f));
+  CHECK_THAT(float(roundtrip.y()), WithinRel(float(original.y()), .1f));
+  CHECK_THAT(float(roundtrip.z()), WithinRel(float(original.z()), .1f));
 }
 
 TEST_CASE("Color Theory: convert: SRGB <-> HSV round trip") {
@@ -72,9 +72,9 @@ TEST_CASE("Color Theory: convert: SRGB <-> HSV round trip") {
   const auto hsv        = convert<HSV<float>>(original);
   const auto roundtrip  = convert<SRGB<float>>(hsv);
 
-  CHECK_THAT(float(roundtrip.red()), WithinRel(float(original.red()), .1));
-  CHECK_THAT(float(roundtrip.green()), WithinRel(float(original.green()), .1));
-  CHECK_THAT(float(roundtrip.blue()), WithinRel(float(original.blue()), .1));
+  CHECK_THAT(float(roundtrip.red()), WithinRel(float(original.red()), .1f));
+  CHECK_THAT(float(roundtrip.green()), WithinRel(float(original.green()), .1f));
+  CHECK_THAT(float(roundtrip.blue()), WithinRel(float(original.blue()), .1f));
 }
 
 TEST_CASE("Color Theory: convert: SRGB <-> HSL round trip") {
@@ -87,9 +87,9 @@ TEST_CASE("Color Theory: convert: SRGB <-> HSL round trip") {
   const auto hsl        = convert<HSL<float>>(original);
   const auto roundtrip  = convert<SRGB<float>>(hsl);
 
-  CHECK_THAT(float(roundtrip.red()), WithinRel(float(original.red()), .1));
-  CHECK_THAT(float(roundtrip.green()), WithinRel(float(original.green()), .1));
-  CHECK_THAT(float(roundtrip.blue()), WithinRel(float(original.blue()), .1));
+  CHECK_THAT(float(roundtrip.red()), WithinRel(float(original.red()), .1f));
+  CHECK_THAT(float(roundtrip.green()), WithinRel(float(original.green()), .1f));
+  CHECK_THAT(float(roundtrip.blue()), WithinRel(float(original.blue()), .1f));
 }
 
 TEST_CASE("Color Theory: convert: SRGB <-> CMYK round trip") {
@@ -102,9 +102,9 @@ TEST_CASE("Color Theory: convert: SRGB <-> CMYK round trip") {
   const auto cmyk       = convert<CMYK<float>>(original);
   const auto roundtrip  = convert<SRGB<float>>(cmyk);
 
-  CHECK_THAT(float(roundtrip.red()), WithinRel(float(original.red()), .1));
-  CHECK_THAT(float(roundtrip.green()), WithinRel(float(original.green()), .1));
-  CHECK_THAT(float(roundtrip.blue()), WithinRel(float(original.blue()), .1));
+  CHECK_THAT(float(roundtrip.red()), WithinRel(float(original.red()), .1f));
+  CHECK_THAT(float(roundtrip.green()), WithinRel(float(original.green()), .1f));
+  CHECK_THAT(float(roundtrip.blue()), WithinRel(float(original.blue()), .1f));
 }
 
 TEST_CASE("Color Theory: convert: multi-hop HSV <-> Lab round trip (HSV -> SRGB -> LinearRGB -> XYZ -> Lab)") {
@@ -117,9 +117,9 @@ TEST_CASE("Color Theory: convert: multi-hop HSV <-> Lab round trip (HSV -> SRGB 
   const auto lab        = convert<LAB<float>>(original);
   const auto roundtrip  = convert<HSV<float>>(lab);
 
-  CHECK_THAT(float(roundtrip.hue()), WithinRel(float(original.hue()), .1));
-  CHECK_THAT(float(roundtrip.saturation()), WithinRel(float(original.saturation()), .1));
-  CHECK_THAT(float(roundtrip.value()), WithinRel(float(original.value()), .1));
+  CHECK_THAT(float(roundtrip.hue()), WithinRel(float(original.hue()), .1f));
+  CHECK_THAT(float(roundtrip.saturation()), WithinRel(float(original.saturation()), .1f));
+  CHECK_THAT(float(roundtrip.value()), WithinRel(float(original.value()), .1f));
 }
 
 TEST_CASE("Color Theory: convert: sibling-to-sibling CMYK <-> HSL (via shared SRGB parent, no direct edge)") {
@@ -138,10 +138,10 @@ TEST_CASE("Color Theory: convert: sibling-to-sibling CMYK <-> HSL (via shared SR
   const auto hsl        = convert<HSL<float>>(original);
   const auto roundtrip  = convert<CMYK<float>>(hsl);
 
-  CHECK_THAT(float(roundtrip.cyan()), WithinRel(float(original.cyan()), .1));
-  CHECK_THAT(float(roundtrip.magenta()), WithinRel(float(original.magenta()), .1));
-  CHECK_THAT(float(roundtrip.yellow()), WithinRel(float(original.yellow()), .1));
-  CHECK_THAT(float(roundtrip.key()), WithinRel(float(original.key()), .1));
+  CHECK_THAT(float(roundtrip.cyan()), WithinRel(float(original.cyan()), .1f));
+  CHECK_THAT(float(roundtrip.magenta()), WithinRel(float(original.magenta()), .1f));
+  CHECK_THAT(float(roundtrip.yellow()), WithinRel(float(original.yellow()), .1f));
+  CHECK_THAT(float(roundtrip.key()), WithinRel(float(original.key()), .1f));
 }
 
 TEST_CASE("Color Theory: convert: known values - white") {

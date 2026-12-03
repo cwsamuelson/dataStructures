@@ -106,7 +106,7 @@ TEST_CASE("`Polynomial2D`") {
         const auto expected = input * input;
         // no RC_ equivalent ...
         CHECK_THAT(polynomial(input),
-                   WithinRel(expected, 0.001) or WithinAbs(expected, 0.000001));
+                   WithinRel(expected, 0.001f) or WithinAbs(expected, 0.000001));
       });
 
       rc::prop("Random coefficients", [](const float constant, const float input) {
@@ -122,7 +122,7 @@ TEST_CASE("`Polynomial2D`") {
         const auto expected = (input * input * quadratic) +  (input * linear) + constant;
         // no RC_ equivalent ...
         CHECK_THAT(polynomial(input),
-                   WithinRel(expected, 0.001) or WithinAbs(expected, 0.000001));
+                   WithinRel(expected, 0.001f) or WithinAbs(expected, 0.000001));
       });
     }
   }
@@ -201,7 +201,7 @@ TEST_CASE("`Polynomial2D`") {
         RC_SUCCEED_IF(solutions == std::set{ expected });
 
         CHECK_THAT(*solutions.begin(),
-                   WithinRel(expected, 0.001) or WithinAbs(expected, 0.000001));
+                   WithinRel(expected, 0.001f) or WithinAbs(expected, 0.000001));
       });
     }
 

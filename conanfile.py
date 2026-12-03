@@ -48,7 +48,7 @@ class galactic_structures(ConanFile):
     ]
 
     tool_requires = [
-        'cmake_scripts/[^1.6.1]',
+        'cmake_scripts/[^1.7.0]',
         'cmake/[^4.4.2]',
     ]
 

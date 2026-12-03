@@ -74,7 +74,7 @@ struct RBTree {
       } else if (test_key < key and left != nullptr) {
         return left->contains(test_key);
       } else if (test_key > key and right != nullptr) {
-        return left->contains(test_key);
+        return right->contains(test_key);
       } else {
         return false;
       }
