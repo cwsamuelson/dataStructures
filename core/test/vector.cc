@@ -153,36 +153,36 @@ TEST_CASE("`Vector` resizing") {
     CHECK(not vector.empty());
     CHECK(vector.capacity() >= vector.size());
 
-    rc::prop("lifetime cycle", [](const std::vector<size_t>& values) {
-      Vector<RAIISignaler> vector;
-      RC_ASSERT(vector.size() == 0);
-      RC_ASSERT(vector.empty());
+    rc::prop("lifetime cycle", [](const std::vector<int>& values) {
+      Vector<RAIISignaler> tracked;
+      RC_ASSERT(tracked.size() == 0);
+      RC_ASSERT(tracked.empty());
 
       for (size_t count{}; const auto value : values) {
-        vector.emplace_back(value);
+        tracked.emplace_back(value);
         ++count;
 
-        RC_ASSERT(not vector.empty());
-        RC_ASSERT(vector.size() == count);
-        RC_ASSERT(vector.capacity() >= vector.size());
-        RC_ASSERT(vector.back().parameterized1_constructor);
+        RC_ASSERT(not tracked.empty());
+        RC_ASSERT(tracked.size() == count);
+        RC_ASSERT(tracked.capacity() >= tracked.size());
+        RC_ASSERT(tracked.back().parameterized1_constructor);
       }
 
-      const auto cap = vector.capacity();
-      for (size_t count = vector.size(); not vector.empty();) {
-        auto dtor_signal = vector.back().destructor;
+      const auto cap = tracked.capacity();
+      for (size_t count = tracked.size(); not tracked.empty();) {
+        auto dtor_signal = tracked.back().destructor;
         RC_ASSERT(not *dtor_signal);
 
-        vector.pop_back();
+        tracked.pop_back();
         --count;
 
         RC_ASSERT(*dtor_signal);
-        RC_ASSERT(vector.size() == count);
-        RC_ASSERT(vector.capacity() == cap);
+        RC_ASSERT(tracked.size() == count);
+        RC_ASSERT(tracked.capacity() == cap);
       }
 
-      RC_ASSERT(vector.empty());
-      RC_ASSERT(vector.size() == 0);
+      RC_ASSERT(tracked.empty());
+      RC_ASSERT(tracked.size() == 0);
     });
   }
 
@@ -264,12 +264,12 @@ TEST_CASE("`Vector` resizing") {
 }
 
 TEST_CASE("`Vector` iteration") {
-  rc::prop("range-based for loops", [](const std::vector<size_t>& values) {
+  rc::prop("range-based for loops", [](const std::vector<int>& values) {
     const Vector<RAIISignaler> vector(values.begin(), values.end());
 
     RC_ASSERT(vector.size() == values.size());
 
-    for (const auto& value : vector) {}
+    for ([[maybe_unused]] const auto& value : vector) {}
   });
 
   SECTION("Vectors can be iterated like arrays") {

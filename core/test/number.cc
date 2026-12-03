@@ -70,7 +70,7 @@ TEST_CASE("`Number`::Comparison") {
     STATIC_CHECK(Number{} == static_cast<uint16_t>(0));
     STATIC_CHECK(Number{} == static_cast< int16_t>(0));
     STATIC_CHECK(Number{} == static_cast<uint32_t>(0));
-    STATIC_CHECK(Number{} == static_cast< int32_t>(0));
+    STATIC_CHECK(Number{} == int32_t{0});
     STATIC_CHECK(Number{} == static_cast<uint64_t>(0));
     STATIC_CHECK(Number{} == static_cast< int64_t>(0));
   }
@@ -86,8 +86,8 @@ TEST_CASE("`Number`::Comparison") {
     STATIC_CHECK(Number{} != static_cast< int16_t>(-1));
     STATIC_CHECK(Number{} != static_cast<uint32_t>( 1));
     STATIC_CHECK(Number{} != static_cast<uint32_t>(-1));
-    STATIC_CHECK(Number{} != static_cast< int32_t>( 1));
-    STATIC_CHECK(Number{} != static_cast< int32_t>(-1));
+    STATIC_CHECK(Number{} != int32_t{1});
+    STATIC_CHECK(Number{} != int32_t{-1});
     STATIC_CHECK(Number{} != static_cast<uint64_t>( 1));
     STATIC_CHECK(Number{} != static_cast<uint64_t>(-1));
     STATIC_CHECK(Number{} != static_cast< int64_t>( 1));
@@ -98,12 +98,12 @@ TEST_CASE("`Number`::Comparison") {
       RC_ASSERT(Number{integers[0]} != Number{integers[1]});
     });
 
-    rc::prop("N != u64_t", [](const uint64_t left, const uint64_t right) {
+    rc::prop("N != u64_t", [] {
       const auto integers = *rc::gen::unique<std::vector<uint64_t>>(2, rc::gen::arbitrary<uint64_t>());
       RC_ASSERT(Number{integers[0]} != integers[1]);
     });
 
-    rc::prop("u64_t != N", [](const uint64_t left, const uint64_t right) {
+    rc::prop("u64_t != N", [] {
       const auto integers = *rc::gen::unique<std::vector<uint64_t>>(2, rc::gen::arbitrary<uint64_t>());
       RC_ASSERT(integers[0] != Number{integers[1]});
     });
@@ -120,8 +120,8 @@ TEST_CASE("`Number`::Comparison") {
     STATIC_CHECK(Number{} <  static_cast< int16_t>(1));
     STATIC_CHECK(Number{} <= static_cast<uint32_t>(1));
     STATIC_CHECK(Number{} <  static_cast<uint32_t>(1));
-    STATIC_CHECK(Number{} <= static_cast< int32_t>(1));
-    STATIC_CHECK(Number{} <  static_cast< int32_t>(1));
+    STATIC_CHECK(Number{} <= int32_t{1});
+    STATIC_CHECK(Number{} <  int32_t{1});
     STATIC_CHECK(Number{} <= static_cast<uint64_t>(1));
     STATIC_CHECK(Number{} <  static_cast<uint64_t>(1));
     STATIC_CHECK(Number{} <= static_cast< int64_t>(1));
@@ -146,8 +146,8 @@ TEST_CASE("`Number`::Comparison") {
     STATIC_CHECK(Number{} >  static_cast< int8_t>(-1));
     STATIC_CHECK(Number{} >= static_cast< int16_t>(-1));
     STATIC_CHECK(Number{} >  static_cast< int16_t>(-1));
-    STATIC_CHECK(Number{} >= static_cast< int32_t>(-1));
-    STATIC_CHECK(Number{} >  static_cast< int32_t>(-1));
+    STATIC_CHECK(Number{} >= int32_t{-1});
+    STATIC_CHECK(Number{} >  int32_t{-1});
     STATIC_CHECK(Number{} >= static_cast< int64_t>(-1));
     STATIC_CHECK(Number{} >  static_cast< int64_t>(-1));
 
@@ -167,8 +167,8 @@ TEST_CASE("`Number`::Arithmetic") {
     rc::prop("N + N : 64", [] {
       const auto&& [lhs ,rhs] = *rc::gen::suchThat<std::tuple<uint64_t, uint64_t>>(
         [](const std::tuple<uint64_t, uint64_t>& values) {
-          const auto [lhs, rhs] = values;
-          return (std::numeric_limits<uint64_t>::max() - lhs) < rhs;
+          const auto [first, second] = values;
+          return (std::numeric_limits<uint64_t>::max() - first) < second;
         }
       );
 
@@ -192,7 +192,7 @@ TEST_CASE("`Number`::Arithmetic") {
     });
 
     rc::prop("s32_t + N", [](const int32_t integer, const uint32_t number) {
-      RC_ASSERT((integer + Number{number}) == static_cast<int64_t>((static_cast<int64_t>(integer) + static_cast<uint64_t>(number))));
+      RC_ASSERT((integer + Number{number}) == (static_cast<int64_t>(integer) + static_cast<int64_t>(number)));
     });
   }
 
@@ -225,7 +225,7 @@ TEST_CASE("`Number`::Arithmetic") {
     });
 
     rc::prop("s32_t - N", [](const int32_t integer, const uint32_t number) {
-      RC_ASSERT((integer - Number{number}) == static_cast<int64_t>((static_cast<int64_t>(integer) - static_cast<uint64_t>(number))));
+      RC_ASSERT((integer - Number{number}) == (static_cast<int64_t>(integer) - static_cast<int64_t>(number)));
     });
   }
 
@@ -312,7 +312,7 @@ TEST_CASE("`Number`::TemplateParameter") {
   // not much to test/check here
   // this is more a 'compile' test
 
-  Foo1<Number{0}> a{};
+  [[maybe_unused]] Foo1<Number{0}> a{};
   Range<Number> b{0, 0};
-  Foo2<{Number{}, Number{}}> c{};
+  [[maybe_unused]] Foo2<{Number{}, Number{}}> c{};
 }

@@ -39,7 +39,7 @@ private:
   }
 
   static size_type next_capacity(const size_type current, const size_type required) {
-    const auto grown_size = static_cast<size_type>(current * std::numbers::phi_v<float>);
+    const auto grown_size = static_cast<size_type>(static_cast<float>(current) * std::numbers::phi_v<float>);
     return std::max({required, grown_size, size_type{4}});
   }
 

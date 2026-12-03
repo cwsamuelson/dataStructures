@@ -20,7 +20,7 @@ struct Number {
   template<std::integral Integer>
   constexpr Number(const Integer& num) noexcept
     : negative(num < 0)
-    , value(negative ? -num : num) {}
+    , value(negative ? uint64_t{0} - static_cast<uint64_t>(num) : static_cast<uint64_t>(num)) {}
 
   template<std::integral Integer>
   constexpr Number& operator=(const Integer& num) noexcept {
@@ -145,7 +145,7 @@ struct Number {
     return result;
   }
 
-  friend constexpr Number operator%(const Number& lhs, const Number& rhs) noexcept {
+  friend constexpr Number operator%(const Number&, const Number&) noexcept {
     return {};
   }
 
@@ -290,10 +290,10 @@ struct Number {
     }
 
     if (sint < 0) {
-      return number.negative and number.value == -sint;
+      return number.negative and number.value == uint64_t{0} - static_cast<uint64_t>(sint);
     }
 
-    return not number.negative and number.value == sint;
+    return not number.negative and number.value == static_cast<uint64_t>(sint);
   }
 
   template<std::signed_integral Integral>

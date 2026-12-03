@@ -9,6 +9,7 @@ set(HEADERS
   header/core/aligned-buffer.hh
   header/core/any.hh
   header/core/application.hh
+  header/core/attributes.hh
   header/core/comparative.hh
   header/core/concepts.hh
   header/core/curryable.hh

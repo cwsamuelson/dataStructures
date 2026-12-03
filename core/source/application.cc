@@ -43,11 +43,11 @@ ApplicationBase::~ApplicationBase() = default;
 
 void ApplicationBase::run() {}
 
-void ApplicationBase::run(const Arguments& arguments) {
+void ApplicationBase::run(const Arguments&) {
   run();
 }
 
-void ApplicationBase::run(const Arguments& arguments, const Environment& environment) {
+void ApplicationBase::run(const Arguments& arguments, const Environment&) {
   run(arguments);
 }
 

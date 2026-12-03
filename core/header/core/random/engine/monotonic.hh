@@ -96,8 +96,8 @@ struct Monotonic {
     RType value{1};
 
     for (size_t i = 0; i < sizeof(RType) * 8; ++i) {
-      value <<= 1;
-      value |= 1;
+      value = static_cast<RType>(value << 1);
+      value = static_cast<RType>(value | 1);
     }
 
     return value;

@@ -1,5 +1,7 @@
 #pragma once
 
+#include <core/attributes.hh>
+
 #include <type_traits>
 
 namespace flp {
@@ -17,13 +19,13 @@ struct [[nodiscard]] ForwardRef {
 
   [[nodiscard]]
   constexpr
-  ForwardRef(Reference ref [[clang::lifetimebound]]) noexcept
+  ForwardRef(Reference ref FLP_LIFETIMEBOUND) noexcept
     : pointer(&ref)
   {}
 
   [[nodiscard]]
   constexpr
-  operator Reference() noexcept [[clang::lifetimebound]] {
+  operator Reference() noexcept FLP_LIFETIMEBOUND {
     return static_cast<Type>(*pointer);
   }
 

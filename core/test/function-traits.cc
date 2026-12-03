@@ -59,27 +59,27 @@ SCENARIO("core::function traits") {
   }
 
   SECTION("Return type") {
-    FunctionTraits<decltype(foo)>::result_type{};
-    FunctionTraits<decltype(foo_ui)>::result_type{};
-    FunctionTraits<decltype(foo_si)>::result_type{};
-    FunctionTraits<decltype(foo_f)>::result_type{};
-    FunctionTraits<decltype(foo_d)>::result_type{};
-    FunctionTraits<decltype(foo_ui_ui)>::result_type{};
-    FunctionTraits<decltype(foo_ui_si)>::result_type{};
-    FunctionTraits<decltype(foo_ui_f)>::result_type{};
-    FunctionTraits<decltype(foo_ui_d)>::result_type{};
-    FunctionTraits<decltype(foo_si_ui)>::result_type{};
-    FunctionTraits<decltype(foo_si_si)>::result_type{};
-    FunctionTraits<decltype(foo_si_f)>::result_type{};
-    FunctionTraits<decltype(foo_si_d)>::result_type{};
-    FunctionTraits<decltype(foo_f_ui)>::result_type{};
-    FunctionTraits<decltype(foo_f_si)>::result_type{};
-    FunctionTraits<decltype(foo_f_f)>::result_type{};
-    FunctionTraits<decltype(foo_f_d)>::result_type{};
-    FunctionTraits<decltype(foo_d_ui)>::result_type{};
-    FunctionTraits<decltype(foo_d_si)>::result_type{};
-    FunctionTraits<decltype(foo_d_f)>::result_type{};
-    FunctionTraits<decltype(foo_d_d)>::result_type{};
+    static_cast<void>(FunctionTraits<decltype(foo)>::result_type{});
+    static_cast<void>(FunctionTraits<decltype(foo_ui)>::result_type{});
+    static_cast<void>(FunctionTraits<decltype(foo_si)>::result_type{});
+    static_cast<void>(FunctionTraits<decltype(foo_f)>::result_type{});
+    static_cast<void>(FunctionTraits<decltype(foo_d)>::result_type{});
+    static_cast<void>(FunctionTraits<decltype(foo_ui_ui)>::result_type{});
+    static_cast<void>(FunctionTraits<decltype(foo_ui_si)>::result_type{});
+    static_cast<void>(FunctionTraits<decltype(foo_ui_f)>::result_type{});
+    static_cast<void>(FunctionTraits<decltype(foo_ui_d)>::result_type{});
+    static_cast<void>(FunctionTraits<decltype(foo_si_ui)>::result_type{});
+    static_cast<void>(FunctionTraits<decltype(foo_si_si)>::result_type{});
+    static_cast<void>(FunctionTraits<decltype(foo_si_f)>::result_type{});
+    static_cast<void>(FunctionTraits<decltype(foo_si_d)>::result_type{});
+    static_cast<void>(FunctionTraits<decltype(foo_f_ui)>::result_type{});
+    static_cast<void>(FunctionTraits<decltype(foo_f_si)>::result_type{});
+    static_cast<void>(FunctionTraits<decltype(foo_f_f)>::result_type{});
+    static_cast<void>(FunctionTraits<decltype(foo_f_d)>::result_type{});
+    static_cast<void>(FunctionTraits<decltype(foo_d_ui)>::result_type{});
+    static_cast<void>(FunctionTraits<decltype(foo_d_si)>::result_type{});
+    static_cast<void>(FunctionTraits<decltype(foo_d_f)>::result_type{});
+    static_cast<void>(FunctionTraits<decltype(foo_d_d)>::result_type{});
   }
 
   SECTION("Argument types") {

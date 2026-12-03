@@ -23,7 +23,7 @@ struct ApplicationArgsThrows : ApplicationBase {
     : ApplicationBase("")
   {}
 
-  void run(const Arguments& arguments, const Environment& environment) override {
+  void run(const Arguments&, const Environment&) override {
     throw 42;
   }
 };
