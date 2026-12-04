@@ -40,7 +40,7 @@ Task<void> catch_throws(bool& flag) {
   flag = true;
 }
 
-TEST_CASE("`Task`") {
+TEST_CASE("`Coro`::Task") {
   SECTION("Deferred execution") {
     bool flag = false;
 

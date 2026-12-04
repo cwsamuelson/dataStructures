@@ -44,7 +44,7 @@ TEST_CASE("`Race`") {
   context.run();
 }
 
-TEST_CASE("Context destroyed with pending sleep") {
+TEST_CASE("`Coro`::Context destroyed with pending sleep") {
   Context context;
   spawn(context, [] -> Task<void> {
     co_await Sleeper{co_await get_context(), 10s};

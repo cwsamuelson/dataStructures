@@ -4,7 +4,7 @@
 
 using namespace flp;
 
-TEST_CASE("`Context`") {
+TEST_CASE("`Coro`::Context") {
   Context context;
 
   bool check = false;

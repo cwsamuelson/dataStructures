@@ -22,7 +22,7 @@ Generator<int> generate_same(const int i = 42) {
   }
 }
 
-TEST_CASE("`Generator`") {
+TEST_CASE("`Coro`::Generator") {
   SECTION("Single") {
     auto generator = generate_once();
     CHECK(generator() == 42);

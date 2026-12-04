@@ -25,7 +25,7 @@ Task<void> B0() {
   co_return;
 }
 
-TEST_CASE("`Concurrency`") {
+TEST_CASE("`Coro`::Concurrency") {
   Context context;
 
   spawn(context, A0());

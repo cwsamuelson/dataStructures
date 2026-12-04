@@ -14,5 +14,5 @@ Task<void> B1() {
   co_return;
 }
 
-TEST_CASE("`Sleeper`") {
+TEST_CASE("`Coro`::Sleeper") {
 }

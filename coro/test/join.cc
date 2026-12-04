@@ -4,5 +4,5 @@
 
 using namespace flp;
 
-TEST_CASE("`Join`") {
+TEST_CASE("`Coro`::Join") {
 }
