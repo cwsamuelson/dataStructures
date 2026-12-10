@@ -68,6 +68,7 @@ add_subdirectory(ranges)
 add_subdirectory(ratio)
 add_subdirectory(rc_ptr)
 # add_subdirectory(ref_count)
+add_subdirectory(reflection)
 # add_subdirectory(regex)
 add_subdirectory(resource_pack)
 add_subdirectory(ring_buffer)
@@ -171,6 +172,7 @@ target_link_libraries(${PROJECT_NAME}
   ${PROJECT_NAME}_ratio
   ${PROJECT_NAME}_rc_ptr
   # ${PROJECT_NAME}_ref_count
+  ${PROJECT_NAME}-reflection
   # ${PROJECT_NAME}_regex
   ${PROJECT_NAME}_resource_pack
   ${PROJECT_NAME}_ring_buffer
