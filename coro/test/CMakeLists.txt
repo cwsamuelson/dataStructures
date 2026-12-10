@@ -5,6 +5,7 @@ find_package(Catch2 REQUIRED)
 find_package(rapidcheck REQUIRED)
 
 common_test(${PROJECT_NAME}
+  channel.cc
   concurrency.cc
   context.cc
   generator.cc
