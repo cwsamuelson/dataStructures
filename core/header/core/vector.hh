@@ -25,17 +25,14 @@ public:
   using const_reference = const value_type&;
   using size_type       = size_t;
 
-  static constexpr size_type value_alignment = alignof(value_type);
-  static constexpr size_type value_size      = sizeof(value_type);
-
 private:
-  using Buffer = std::unique_ptr<AlignedTypeBuffer<Type>[]>;
+  using Buffer = std::unique_ptr<AlignedTypeBuffer<value_type>[]>;
   Buffer buffer;
   size_type current_size {};
   size_type current_capacity {};
 
   static Buffer create_buffer(const size_type element_count) {
-    return Buffer { new AlignedTypeBuffer<Type>[element_count] };
+    return Buffer { new AlignedTypeBuffer<value_type>[element_count] };
   }
 
   static size_type next_capacity(const size_type current, const size_type required) {
@@ -54,9 +51,11 @@ private:
            ensured_size);
   }
 
+  // This function is essentially just to help public functions return
+  // const-correct references to member elements
   template<typename Self>
   auto& element(this Self&& self, const size_type index) noexcept {
-    using Slot = MaybeConst<AlignedTypeBuffer<Type>, IsConst<Self>>;
+    using Slot = MaybeConst<AlignedTypeBuffer<value_type>, IsConst<Self>>;
     return static_cast<Slot&>(self.buffer[index]).get();
   }
 
@@ -165,7 +164,7 @@ public:
     return emplace_back(data);
   }
 
-  reference push_back(Type&& data) {
+  reference push_back(value_type&& data) {
     return emplace_back(std::move(data));
   }
 
